@@ -399,16 +399,10 @@ RUN curl -sL -k https://deb.nodesource.com/setup_lts.x | bash - > /dev/null
 FROM node-${NODE_TAGGED} AS node-final
 RUN apt-get install -qq nodejs > /dev/null && \
     echo "node version: `node -v`" && \
-    curl -sS -k https://dl.yarnpkg.com/debian/pubkey.gpg \
-        | apt-key add - > /dev/null && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" \
-        | tee /etc/apt/sources.list.d/yarn.list > /dev/null && \
-    apt-get update -qq > /dev/null && \
-    apt-get install -qq yarn > /dev/null && \
-    rm -rf /var/lib/apt/lists/ && \
     npm install --quiet -g npm > /dev/null && \
     echo "npm version: `npm -v`" && \
     npm install --quiet -g \
+        yarn \
         bower \
         cordova \
         eslint \
