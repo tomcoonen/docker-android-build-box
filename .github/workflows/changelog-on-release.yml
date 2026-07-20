@@ -1,0 +1,83 @@
+name: Update Changelog on Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  stamp-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stamp [Unreleased] as released version
+        env:
+          RAW_TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import os
+          import re
+          import sys
+
+          raw_tag = os.environ["RAW_TAG"]
+          version = raw_tag.lstrip("v")
+          repo = os.environ["REPO"]
+          today = datetime.date.today().isoformat()
+          path = "CHANGELOG.md"
+
+          with open(path, encoding="utf-8") as handle:
+              text = handle.read()
+
+          if f"## [{version}]" in text:
+              print(f"CHANGELOG already contains {version}; nothing to do.")
+              sys.exit(0)
+
+          if "## [Unreleased]" not in text:
+              print("No '## [Unreleased]' section found; aborting.", file=sys.stderr)
+              sys.exit(1)
+
+          text = text.replace(
+              "## [Unreleased]",
+              f"## [Unreleased]\n\n## [{version}] - {today}",
+              1,
+          )
+
+          unreleased_link = f"[Unreleased]: https://github.com/{repo}/compare/{raw_tag}...HEAD"
+          version_link = f"[{version}]: https://github.com/{repo}/releases/tag/{raw_tag}"
+
+          if re.search(r"(?mi)^\[Unreleased\]:.*$", text):
+              text = re.sub(
+                  r"(?mi)^\[Unreleased\]:.*$",
+                  unreleased_link + "\n" + version_link,
+                  text,
+                  count=1,
+              )
+          else:
+              text = text.rstrip() + "\n\n" + unreleased_link + "\n" + version_link + "\n"
+
+          with open(path, "w", encoding="utf-8") as handle:
+              handle.write(text)
+
+          print(f"Stamped {version} ({today}).")
+          PY
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "No changelog changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs: stamp CHANGELOG for ${{ github.event.release.tag_name }}"
+          git push origin HEAD:master

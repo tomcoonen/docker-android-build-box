@@ -35,7 +35,7 @@ jobs:
 
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: mingc/android-build-box
+      IMAGE_NAME: tomcoonen/android-build-box
       TAG: $GITHUB_SHA
 
     steps:
@@ -45,9 +45,9 @@ jobs:
       id: meta
       uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051
       with:
-        images: mingc/android-build-box
+        images: tomcoonen/android-build-box
         labels: |
-          org.opencontainers.image.url=https://hub.docker.com/r/mingc/android-build-box
+          org.opencontainers.image.url=https://hub.docker.com/r/tomcoonen/android-build-box
           org.opencontainers.image.vendor=Ming Chen
 
     - name: Set up QEMU
@@ -93,7 +93,7 @@ jobs:
         echo "TAG: $TAG"
 
         # Remove exist images to free disk space
-        docker rmi $(docker image ls -a | grep -vE 'ubuntu.*22\.04|moby/buildkit' | awk 'NR>1 {print $3}')
+        docker rmi $(docker image ls -a | grep -vE 'ubuntu.*26\.04|moby/buildkit' | awk 'NR>1 {print $3}')
         #docker rmi $(docker images | grep -v IMAGE | awk '{print $3}')
         docker images
 
@@ -181,7 +181,7 @@ jobs:
         context: .
         platforms: linux/amd64
         push: ${{ startsWith(github.ref, 'refs/heads/master') }}
-        tags: mingc/android-build-box:latest, ${{ steps.meta.outputs.tags }}
+        tags: tomcoonen/android-build-box:latest, ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
 
     - name: Build and push - for Not PRs and Tags
@@ -215,5 +215,5 @@ jobs:
       with:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
-        repository: mingc/android-build-box
+        repository: tomcoonen/android-build-box
         enable-url-completion: true

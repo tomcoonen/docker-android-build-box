@@ -15,7 +15,7 @@ Please also see the [matrixes](COMPATIBILITY.md) file for details on the various
 
 The last **tagged** release includes the following components:
 
-* Ubuntu 22.04
+* Ubuntu 26.04
 * Java - OpenJDK
   * 8 (1.8)
   * 11
@@ -39,16 +39,16 @@ The last **tagged** release includes the following components:
   * 33.0.0 33.0.1 33.0.2 33.0.3
   * 34.0.0
   * 35.0.0
-* Android NDK - r28b
+* Android NDK - r29
 * [Android bundletool](https://github.com/google/bundletool)
 * Android Emulator
 * cmake
 * TestNG
-* Python 3.8.10
-* Node.js 22, npm, React Native
-* Ruby, RubyGems
+* Python 3.14.4
+* Node.js 24, npm, React Native
+* Ruby 3.3.8, RubyGems
 * fastlane
-* Flutter 3.32.4
+* Flutter 3.44.6
 * [jEnv](https://www.jenv.be)
 
 
@@ -246,12 +246,12 @@ on: [push]
 jobs:
   build:
 
-    runs-on: ubuntu-20.04
-    container: mingc/android-build-box:latest
+    runs-on: ubuntu-latest
+    container: tomcoonen/android-build-box:latest
 
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/cache@v3
+    - uses: actions/checkout@v4
+    - uses: actions/cache@v4
       with:
         path: /root/.gradle/caches
         key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle') }}
@@ -335,15 +335,19 @@ List all the available `java` versions:
   system
   11
   11.0
-  11.0.17
+  11.0.31
   17
-* 17.0 (set by /root/.jenv/version)
-  17.0.5
+  17.0
+  17.0.19
+  21
+* 21.0 (set by /opt/jenv/version)
+  21.0.11
   1.8
-  1.8.0.352
-  openjdk64-11.0.17
-  openjdk64-17.0.5
-  openjdk64-1.8.0.352
+  1.8.0.492
+  openjdk64-11.0.31
+  openjdk64-17.0.19
+  openjdk64-21.0.11
+  openjdk64-1.8.0.492
 ```
 
 Switch *global* `java` version to **Java 8**:
@@ -351,9 +355,9 @@ Switch *global* `java` version to **Java 8**:
 ```sh
 root@f7e7773edb7f:/project# jenv global 1.8
 root@f7e7773edb7f:/project# java -version
-openjdk version "1.8.0_352"
-OpenJDK Runtime Environment (build 1.8.0_352-8u352-ga-1~20.04-b08)
-OpenJDK 64-Bit Server VM (build 25.352-b08, mixed mode)
+openjdk version "1.8.0_492"
+OpenJDK Runtime Environment (build 1.8.0_492-8u492-ga~us2-0ubuntu1~26.04.1-b09)
+OpenJDK 64-Bit Server VM (build 25.492-b09, mixed mode)
 ```
 
 Switch *global* `java` version to **Java 11**:
@@ -361,9 +365,9 @@ Switch *global* `java` version to **Java 11**:
 ```sh
 root@f7e7773edb7f:/project# jenv global 11
 root@f7e7773edb7f:/project# java -version
-openjdk version "11.0.17" 2022-10-18
-OpenJDK Runtime Environment (build 11.0.17+8-post-Ubuntu-1ubuntu220.04)
-OpenJDK 64-Bit Server VM (build 11.0.17+8-post-Ubuntu-1ubuntu220.04, mixed mode, sharing)
+openjdk version "11.0.31" 2026-04-21
+OpenJDK Runtime Environment (build 11.0.31+11-post-1ubuntu1-26.04.2-Ubuntu)
+OpenJDK 64-Bit Server VM (build 11.0.31+11-post-1ubuntu1-26.04.2-Ubuntu, mixed mode)
 ```
 
 Switch local, that is current folder, `java` version to **Java 1.8**:
@@ -371,14 +375,14 @@ Switch local, that is current folder, `java` version to **Java 1.8**:
 ```sh
 root@f7e7773edb7f:/project# jenv local 1.8
 root@f7e7773edb7f:/project# java -version
-openjdk version "1.8.0_352"
-OpenJDK Runtime Environment (build 1.8.0_352-8u352-ga-1~20.04-b08)
-OpenJDK 64-Bit Server VM (build 25.352-b08, mixed mode)
+openjdk version "1.8.0_492"
+OpenJDK Runtime Environment (build 1.8.0_492-8u492-ga~us2-0ubuntu1~26.04.1-b09)
+OpenJDK 64-Bit Server VM (build 25.492-b09, mixed mode)
 root@f7e7773edb7f:/project# cd ..
 root@f7e7773edb7f:/# java -version
-openjdk version "17.0.5" 2022-10-18
-OpenJDK Runtime Environment (build 17.0.5+8-Ubuntu-2ubuntu120.04)
-OpenJDK 64-Bit Server VM (build 17.0.5+8-Ubuntu-2ubuntu120.04, mixed mode, sharing)
+openjdk version "17.0.19" 2026-04-21
+OpenJDK Runtime Environment (build 17.0.19+10-1-26.04.2-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.19+10-1-26.04.2-Ubuntu, mixed mode, sharing)
 ```
 
 This can also be done by creating a `.java-version` file in the directory. See the SampleProject file [here](test_projects/SampleProject/.java-version) for an example.

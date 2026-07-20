@@ -3,9 +3,9 @@
 # when _TAGGED is "tagged" the version in _VERSION will be used.
 # _TAGGED is used to handle the build stages
 
-# "13114758" as of 2025/04/04
+# "15859902" as of 2026/07/20
 ARG ANDROID_SDK_TOOLS_TAGGED="latest"
-ARG ANDROID_SDK_TOOLS_VERSION="13114758"
+ARG ANDROID_SDK_TOOLS_VERSION="15859902"
 
 # Valid values are "last8" or "tagged"
 # "last8" will grab the last 8 android-sdks, including extensions and
@@ -13,20 +13,20 @@ ARG ANDROID_SDK_TOOLS_VERSION="13114758"
 ARG ANDROID_SDKS="last8"
 
 ARG NDK_TAGGED="latest"
-ARG NDK_VERSION="28.1.13356709"
+ARG NDK_VERSION="29.0.14206865"
 
 ARG NODE_TAGGED="latest"
-ARG NODE_VERSION="22.x"
+ARG NODE_VERSION="24.x"
 
 ARG BUNDLETOOL_TAGGED="latest"
-ARG BUNDLETOOL_VERSION="1.18.1"
+ARG BUNDLETOOL_VERSION="1.18.3"
 
 ARG FLUTTER_TAGGED="latest"
-ARG FLUTTER_VERSION="3.32.8"
+ARG FLUTTER_VERSION="3.44.6"
 
 
 ARG JENV_TAGGED="latest"
-ARG JENV_RELEASE="0.5.6"
+ARG JENV_RELEASE="0.6.0"
 
 #----------~~~~~~~~~~**********~~~~~~~~~~~-----------#
 #                PRELIMINARY STAGES
@@ -37,7 +37,7 @@ ARG JENV_RELEASE="0.5.6"
 #----------~~~~~~~~~~*****
 # build stage: ubuntu
 #----------~~~~~~~~~~*****
-FROM ubuntu:22.04 AS ubuntu
+FROM ubuntu:26.04 AS ubuntu
 # Ensure ARGs are in this build context
 ARG ANDROID_SDK_TOOLS_VERSION
 ARG NDK_VERSION
@@ -502,11 +502,11 @@ RUN git config --global --add safe.directory ${FLUTTER_HOME} && \
     rm -rf ${DIRWORK}/*
 
 # labels, see http://label-schema.org/
-LABEL maintainer="Ming Chen"
+LABEL maintainer="Tom Coonen"
 LABEL org.label-schema.schema-version="1.0"
-LABEL org.label-schema.name="mingc/android-build-box"
+LABEL org.label-schema.name="tomcoonen/android-build-box"
 LABEL org.label-schema.version="${DOCKER_TAG}"
 LABEL org.label-schema.usage="/README.md"
-LABEL org.label-schema.docker.cmd="docker run --rm -v `pwd`:${FINAL_DIRWORK} mingc/android-build-box bash -c './gradlew build'"
+LABEL org.label-schema.docker.cmd="docker run --rm -v `pwd`:${FINAL_DIRWORK} tomcoonen/android-build-box bash -c './gradlew build'"
 LABEL org.label-schema.build-date="${BUILD_DATE}"
 LABEL org.label-schema.vcs-ref="${SOURCE_COMMIT}@${SOURCE_BRANCH}"

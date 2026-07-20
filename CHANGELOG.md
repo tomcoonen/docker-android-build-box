@@ -1,6 +1,33 @@
 # Changelog
 
-Here be the changes.
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Automatically stamp the `[Unreleased]` section with the release version and date on each published GitHub Release, via the `Update Changelog on Release` GitHub Action.
+- Dependabot now also watches the Docker base image and the Ruby gems (`Gemfile`), in addition to GitHub Actions.
+
+### Changed
+
+- Upgrade base image to Ubuntu 26.04 LTS (from Ubuntu 22.04). Ruby is now 3.3.8 (via `ruby-full`), Python is 3.14.4, and OpenJDK 8/11/17/21 remain available.
+- Update Node.js to 24 (latest LTS), from 22.
+- Update Android command-line tools (`15859902`), NDK (`r29` / `29.0.14206865`), Flutter (`3.44.6`), bundletool (`1.18.3`), and jEnv (`0.6.0`) to their latest releases.
+- Modernize the `SampleProject` test app (Gradle 8.9, Android Gradle Plugin 8.6.1, Kotlin 2.0.20, compileSdk 35) so it builds on the image's default JDK.
+- CI/CD now publishes images to `tomcoonen/android-build-box` on Docker Hub.
+- Rewrite the compatibility matrices to start fresh at 2.0.0; the `1.x` history now lives with the upstream [`mingc/android-build-box`](https://hub.docker.com/r/mingc/android-build-box/) image.
+
+### Removed
+
+- Remove CircleCI and Travis CI configuration; GitHub Actions is now the sole CI/CD pipeline.
+
+### Fixed
+
+- Correct stale version references throughout the README (Python, Flutter, NDK, Node.js, and the `java -version` / jEnv examples).
 
 ## 1.27.0
 
@@ -163,18 +190,15 @@ PR #132: Adds build tools 33.0.1 and 33.0.2 @master-bob
 
 * Fix License for package not accepted issue
 
-
 ## 1.1.1
 
 * Fix environment variable concatenation
-
 
 ## 1.1.0
 
 * Update to latest sdk 25.2.3 and ndk 13b; add build tools 21.1.2 22.0.1 23.0.1 23.0.2 23.0.3 24 24.0.1 24.0.2 24.0.3 25 25.0.1 25.0.2 25.2.3
 * nodejs 7.x and react-native support
 * fastlane support
-
 
 ## 1.0.0
 
@@ -185,3 +209,5 @@ PR #132: Adds build tools 33.0.1 and 33.0.2 @master-bob
 * extra-android-m2repository
 * extra-google-google\_play\_services
 * extra-google-m2repository
+
+[Unreleased]: https://github.com/tomcoonen/docker-android-build-box/compare/1.27.0...HEAD
