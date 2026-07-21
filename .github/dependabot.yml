@@ -13,3 +13,21 @@ updates:
       # Prefix all commit messages with "CI: "
       prefix: "CI: "
       include: "scope"
+
+  # Watch the base image (ubuntu) in the Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Docker: "
+      include: "scope"
+
+  # Watch Ruby gems (Gemfile: rake, fastlane)
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "Gems: "
+      include: "scope"
