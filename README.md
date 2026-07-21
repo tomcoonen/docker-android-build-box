@@ -1,7 +1,7 @@
 # Docker Android Build Box
 
-[![docker icon](https://dockeri.co/image/mingc/android-build-box)](https://hub.docker.com/r/mingc/android-build-box/)
-[![Docker Image CI](https://github.com/mingchen/docker-android-build-box/actions/workflows/docker-image.yml/badge.svg)](https://github.com/mingchen/docker-android-build-box/actions/workflows/docker-image.yml)
+[![docker icon](https://dockeri.co/image/tomcoonen/android-build-box)](https://hub.docker.com/r/tomcoonen/android-build-box/)
+[![Docker Image CI](https://github.com/tomcoonen/docker-android-build-box/actions/workflows/docker-image.yml/badge.svg)](https://github.com/tomcoonen/docker-android-build-box/actions/workflows/docker-image.yml)
 
 ## Introduction
 
@@ -59,14 +59,14 @@ The docker image is automatically built publicly on *Github Action* based on the
 To pull the latest docker image:
 
 ```sh
-docker pull mingc/android-build-box:latest
+docker pull tomcoonen/android-build-box:latest
 ```
 
 **Hint:** You can use a tag to a specific stable version,
 rather than `latest` of docker image, to avoid breaking your build.
-e.g. `mingc/android-build-box:1.25.0`.
+e.g. `tomcoonen/android-build-box:1.25.0`.
 
-Take a look at the [**Tags List**](https://github.com/mingchen/docker-android-build-box/tags) to see all the available tags, the [Changelog](CHANGELOG.md) to see the changes between tags, and the [Compatibility Matrices](COMPATIBILITY.md) to see matrices of the various software available, that is tag `1.2.0` has SDKs x, y, and z... etc.
+Take a look at the [**Tags List**](https://github.com/tomcoonen/docker-android-build-box/tags) to see all the available tags, the [Changelog](CHANGELOG.md) to see the changes between tags, and the [Compatibility Matrices](COMPATIBILITY.md) to see matrices of the various software available, that is tag `1.2.0` has SDKs x, y, and z... etc.
 
 ## Usage
 
@@ -78,20 +78,20 @@ You can use this docker image to build your Android project with a single docker
 
 ```sh
 cd <android project directory>  # change working directory to your project root directory.
-docker run --rm -v `pwd`:/project mingc/android-build-box bash -c 'cd /project; ./gradlew build'
+docker run --rm -v `pwd`:/project tomcoonen/android-build-box bash -c 'cd /project; ./gradlew build'
 ```
 
 To build `.aab` bundle release, use `./gradlew bundleRelease`:
 
 ```sh
 cd <android project directory>  # change working directory to your project root directory.
-docker run --rm -v `pwd`:/project mingc/android-build-box bash -c 'cd /project; ./gradlew bundleRelease'
+docker run --rm -v `pwd`:/project tomcoonen/android-build-box bash -c 'cd /project; ./gradlew bundleRelease'
 ```
 
 Run docker image with interactive bash shell:
 
 ```sh
-docker run -v `pwd`:/project -it mingc/android-build-box bash -l
+docker run -v `pwd`:/project -it tomcoonen/android-build-box bash -l
 ```
 
 ### Caches
@@ -118,7 +118,7 @@ And finally when you create / run the container, be sure to include the *named v
 ```
 e.g.
 ```sh
-# docker run --rm -v jenv-cache:"/root/.jenv/" mingc/android-build-box bash -l `echo "Hello World"`
+# docker run --rm -v jenv-cache:"/root/.jenv/" tomcoonen/android-build-box bash -l `echo "Hello World"`
 ```
 
 #### Gradle Cache
@@ -129,7 +129,7 @@ Add the following arguments to the docker command to cache the home gradle folde
 ```
 e.g.
 ```sh
-docker run --rm -v `pwd`:/project  -v "$HOME/.dockercache/gradle":"/root/.gradle"   mingc/android-build-box bash -c 'cd /project; ./gradlew build'
+docker run --rm -v `pwd`:/project  -v "$HOME/.dockercache/gradle":"/root/.gradle"   tomcoonen/android-build-box bash -c 'cd /project; ./gradlew build'
 ```
 
 The final step is to turn caching on by adding:
@@ -161,7 +161,7 @@ And finally when you create / run the container, be sure to include the *named v
 ```
 e.g.
 ```sh
-# docker run --rm -v android-sdk-cache:"/opt/android-sdk/" mingc/android-build-box bash -l
+# docker run --rm -v android-sdk-cache:"/opt/android-sdk/" tomcoonen/android-build-box bash -l
 ```
 
 Now within the container one may interact with the sdkmanager to install build tools, platforms, etc as needed. Some brief commands...
@@ -213,7 +213,7 @@ you can simply specify this docker image.
 Here is an example of `bitbucket-pipelines.yml`:
 
 ```yml
-image: mingc/android-build-box:latest
+image: tomcoonen/android-build-box:latest
 
 pipelines:
   default:
@@ -429,7 +429,7 @@ Please see the compatibility matrices [here](COMPATIBILITY.md).
 ## Contribution
 
 If you want to enhance this docker image or fix something,
-feel free to send a [pull request](https://github.com/mingchen/docker-android-build-box/pull/new/master).
+feel free to send a [pull request](https://github.com/tomcoonen/docker-android-build-box/pull/new/main).
 
 Please also preface commits with `DOCS:` when editing any documentation and `CI:` when editing `.github/workflows/`.
 
